@@ -1,0 +1,40 @@
+
+cmake_minimum_required(VERSION 3.21)
+
+project(BacusServiceManager
+    VERSION 0.1.0
+    DESCRIPTION "Independent cross-platform service manager"
+    LANGUAGES C
+)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+add_executable(bacus-sm
+    src/main.c
+)
+
+target_compile_definitions(bacus-sm PRIVATE
+    BACUS_VERSION="${PROJECT_VERSION}"
+)
+
+if(UNIX AND NOT APPLE)
+    target_compile_definitions(bacus-sm PRIVATE BACUS_PLATFORM_LINUX)
+elseif(APPLE)
+    target_compile_definitions(bacus-sm PRIVATE BACUS_PLATFORM_MACOS)
+endif()
+
+if(MSVC)
+    target_compile_options(bacus-sm PRIVATE /W4)
+else()
+    target_compile_options(bacus-sm PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+    )
+endif()
+
+install(TARGETS bacus-sm
+    RUNTIME DESTINATION bin
+)
