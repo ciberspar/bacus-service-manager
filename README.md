@@ -1,51 +1,61 @@
-BACUS SERVICE MANAGER
+# 🟢 BACUS SERVICE MANAGER
 
-An independent, cross-platform service management and initialization system.
+## Independent Service Management & Initialization System
 
-Bacus Service Manager (BSM) is an independent system software project designed to provide its own service management, process supervision and initialization infrastructure.
+One engine. Three environments. Complete independence.
 
-BSM aims to develop a unified service management architecture for UEFI, Linux and macOS.
+Bacus Service Manager (BSM) is an independent system software project designed to provide its own initialization infrastructure, service management, process supervision and task scheduling.
 
-Supported Platforms
+Built for Linux, macOS and UEFI, with a shared core and platform-specific implementations.
 
-Platform	Implementation
-Linux	Independent service manager and init system
-macOS	Independent user-space service manager
-UEFI	EFI application and task manager
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-0.1.0-16A34A?style=for-the-badge" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Language-C-blue?style=for-the-badge" alt="Language C">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+  <img src="https://img.shields.io/badge/Status-Early%20Development-orange?style=for-the-badge" alt="Early Development">
+</p>
 
-Supported Architectures
+⸻
 
-* x86 (IA32)
-* x86_64 (X64)
-* ARM (ARM32)
-* AArch64 (ARM64)
+🌍 Platforms
 
-Architecture availability depends on platform capabilities and firmware support.
+Platform	Implementation	Objective
+🐧 Linux	BSM Init	Independent initialization and service management
+🍎 macOS	BSM User Services	Independent user-space service management
+💻 UEFI	BSM EFI	EFI applications and task management
 
-Core Components
+⚙️ Core Components
 
-Component	Description
-BACUS Core	Main system infrastructure
+Component	Responsibility
+BACUS Core	Shared system infrastructure
 BSM Init	Linux initialization system
-BSM Daemon	Service and process supervisor
-BSM Manager	Service management interface
+BSM Daemon	Process and service supervision
+BSM Manager	Service administration
 BSM Scheduler	Task scheduling
 BSM Monitor	Process monitoring
-BSM UEFI	UEFI application and task management
+BSM UEFI	UEFI application management
 
-Features
+🏗️ Architecture
 
-* Independent service management architecture
-* Native process supervision
-* Service startup and shutdown
-* Automatic service recovery
-* Dependency management
-* Service configuration
-* Task scheduling
-* Logging and monitoring
-* Cross-platform design
+              BACUS SERVICE MANAGER
+                       │
+                  BACUS CORE
+                       │
+          ┌────────────┼────────────┐
+          │            │            │
+       BSM Init    BSM Manager   BSM Daemon
+          │            │            │
+          └────────────┼────────────┘
+                       │
+                PLATFORM LAYER
+                       │
+          ┌────────────┼────────────┐
+          │            │            │
+        Linux        macOS         UEFI
 
-Command Line Interface
+🚀 Command Line Interface
+
+BSM is designed around a unified command-line interface.
 
 bacus-sm list
 bacus-sm start <service>
@@ -57,12 +67,25 @@ bacus-sm disable <service>
 bacus-sm logs <service>
 bacus-sm reload
 
-Project Architecture
+🧩 Supported Architectures
+
+* x86 — IA32
+* x86_64 — X64
+* ARM — ARM32
+* AArch64 — ARM64
+
+Actual support depends on the platform, firmware and available toolchains.
+
+🔬 Technology
+
+* C — Main development language
+* CMake — Build system
+* GNU-EFI — UEFI development
+* Native interfaces — Platform integration
+
+📁 Project Structure
 
 bacus-service-manager/
-├── CMakeLists.txt
-├── README.md
-├── LICENSE
 ├── include/
 │   └── bacus/
 ├── src/
@@ -80,42 +103,47 @@ bacus-service-manager/
 ├── services/
 ├── config/
 ├── docs/
-└── tests/
+├── tests/
+├── CMakeLists.txt
+├── LICENSE
+└── README.md
 
-Technology
+🔐 Independence
 
-* C
-* CMake
-* GNU-EFI
-* Native operating system interfaces
-* Platform-specific implementations
+BSM aims to operate using its own service management engine.
 
-Platform Independence
+* No systemd backend.
+* No OpenRC backend.
+* No launchd backend.
 
-BSM is designed to maintain its own service management engine.
+On Linux, BSM aims to provide its own initialization system, including PID 1 functionality.
 
-It does not use systemd or OpenRC as its service management backend on Linux, nor launchd as its service management backend on macOS.
+On macOS, BSM operates within Apple’s supported user-space execution model and does not replace Apple’s protected system initialization infrastructure.
 
-On macOS, BSM operates within Apple’s supported user-space execution model and does not replace the protected system initialization infrastructure.
+On UEFI, BSM provides standalone EFI applications and task management.
 
-On Linux, BSM aims to provide its own initialization system capable of running as PID 1.
+📌 Development Status
 
-UEFI support is implemented as standalone EFI applications rather than conventional operating-system daemons.
+Version 0.1.0 — Early Development
 
-Development Status
+BSM is currently in its initial development phase.
 
-Early development — Version 0.1.0
+The core architecture, platform implementations and service management engine are under development.
 
-The project is under active development. Features and platform support are subject to change.
+🎯 Project Scope
 
-Operating System Scope
+Included	Excluded
+Linux	Windows
+macOS	
+UEFI	
 
-* Linux
-* macOS
-* UEFI
+📜 License
 
-Windows is not a target platform.
+Distributed under the MIT License.
 
-License
+⸻
 
-MIT License.
+<p align="center">
+  <strong>BACUS SERVICE MANAGER</strong><br>
+  Independent by design. Built from the ground up.
+</p>
